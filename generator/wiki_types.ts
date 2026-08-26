@@ -20,17 +20,19 @@ export interface WikiElement {
 export interface WikiPage extends WikiElement {
     kind: WikiElementKind.Page;
     title: string;
-    wikiName: string;
-    wikiIcon: string;
-    wikiUrl: string;
+    // without the /gmod/ prefix, Panel:SetContentAlignment, Enums/NavDir
     address: string;
-    createdTime: Date;
-    updateCount: number;
     markup: string;
-    html: string;
-    footer: string;
     revisionId: number;
-    pageLinks: WikiPageLink[];
+    updateCount: number;
+    // only on pages fetched live from the wiki API, the local mirror does not keep them
+    wikiName?: string;
+    wikiIcon?: string;
+    wikiUrl?: string;
+    createdTime?: Date;
+    html?: string;
+    footer?: string;
+    pageLinks?: WikiPageLink[];
 }
 
 export interface WikiAddressable {
@@ -72,6 +74,11 @@ export interface WikiArgument extends WikiElement {
     description: string;
     name: string;
     type: string;
+    /**
+     * Optional secondary type the argument also accepts (Facepunch wiki `alttype`
+     * attribute). e.g. Player:GiveAmmo's `type` arg is `string` with `alttype="number"`.
+     */
+    alttype?: string;
     default?: string;
 }
 
@@ -79,6 +86,8 @@ export interface WikiReturn extends WikiElement {
     kind: WikiElementKind.Return;
     description: string;
     type: string;
+    /** Optional secondary return type (Facepunch wiki `alttype` attribute). */
+    alttype?: string;
 }
 
 export interface WikiEnum extends WikiAddressable, WikiElement {
@@ -109,6 +118,8 @@ export interface WikiStructItem extends WikiAddressable, WikiElement {
     parent: string;
     name: string;
     type: string;
+    /** Optional secondary type the field also accepts (Facepunch wiki `alttype` attribute). */
+    alttype?: string;
     default?: string;
 }
 
@@ -122,4 +133,5 @@ export interface WikiFunctionCollection extends WikiAddressable, WikiElement {
     description: string;
     parent?: string;
     library: boolean;
+    isHookContainer?: boolean;
 }

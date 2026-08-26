@@ -19,6 +19,7 @@ export enum ModificationKind {
     RenameIndentifier = 'RenameIndentifier',
     AddFieldModification = 'AddField',
     InnerNamespace = 'InnerNamespace',
+    Skip = 'Skip',
 }
 
 export interface Modification {
@@ -31,7 +32,7 @@ export interface ModifiyArgumentModification extends Modification {
 }
 
 export function isModifiyArgumentModification(
-    mod: Modification
+    mod: Modification,
 ): mod is ModifiyArgumentModification {
     return mod.kind === ModificationKind.ModifiyArgument;
 }
@@ -61,7 +62,7 @@ export interface OmitParentFieldModification extends Modification {
 }
 
 export function isOmitParentFieldModification(
-    mod: Modification
+    mod: Modification,
 ): mod is OmitParentFieldModification {
     return mod.kind === ModificationKind.OmitParentField;
 }
@@ -72,18 +73,9 @@ export interface RenameIndentifierModification extends Modification {
 }
 
 export function isRenameIndentifierModification(
-    mod: Modification
+    mod: Modification,
 ): mod is RenameIndentifierModification {
     return mod.kind === ModificationKind.RenameIndentifier;
-}
-
-export interface AddFieldModification extends Modification {
-    kind: ModificationKind.RenameIndentifier;
-    field: TSField;
-}
-
-export function isAddFieldModification(mod: Modification): mod is AddFieldModification {
-    return mod.kind === ModificationKind.AddFieldModification;
 }
 
 export interface InnerNamespaceModification extends Modification {
@@ -93,4 +85,27 @@ export interface InnerNamespaceModification extends Modification {
 
 export function isInnerNamespaceModification(mod: Modification): mod is InnerNamespaceModification {
     return mod.kind === ModificationKind.InnerNamespace;
+}
+
+// drop the page from the output entirely, Global.Error collides with the Error that lib.es5 declares
+export interface SkipModification extends Modification {
+    kind: ModificationKind.Skip;
+    reason?: string;
+}
+
+export function isSkipModification(mod: Modification): mod is SkipModification {
+    return mod.kind === ModificationKind.Skip;
+}
+
+export function isSkipped(page: string): boolean {
+    return getPageMods(page).some(isSkipModification);
+}
+
+export interface AddFieldModification extends Modification {
+    kind: ModificationKind.AddFieldModification;
+    field: TSField;
+}
+
+export function isAddFieldModification(mod: Modification): mod is AddFieldModification {
+    return mod.kind === ModificationKind.AddFieldModification;
 }

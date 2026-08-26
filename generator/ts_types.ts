@@ -23,6 +23,7 @@ export interface TSFunction extends TSDocumented {
     identifier: string;
     args: TSArgument[];
     ret: TSReturn;
+    optional?: boolean;
 }
 
 export interface TSArgument {
@@ -44,4 +45,14 @@ export interface TSEnum extends TSDocumented {
 export interface TSEnumField extends TSDocumented {
     identifier: string;
     value: string;
+}
+
+export interface TSTypeMap extends TSDocumented {
+    identifier: string;
+    entries: TSTypeMapEntry[];
+}
+
+export interface TSTypeMapEntry extends TSDocumented {
+    key: string;
+    fields: TSField[];
 }
